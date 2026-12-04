@@ -14,6 +14,8 @@ let station = [
   { id:7, code:"JE15", name:"検見川浜駅"},
 ];
 
+app.use(express.urlencoded({ extended: true }));
+
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('db2', { data: station });
@@ -28,6 +30,70 @@ app.get("/keiyo_add", (req, res) => {
   res.redirect('/public/keiyo_add.html');
 });
 
+
+let station2 = [
+  { id:1, code:"JE01", name:"東京駅", change:"総武本線，中央線，etc", passengers:403831, distance:0 },
+  { id:2, code:"JE02", name:"八丁堀駅", change:"日比谷線", passengers:31071, distance:1.2 },
+  { id:3, code:"JE05", name:"新木場駅", change:"有楽町線，りんかい線", passengers:67206, distance:7.4 },
+  { id:4, code:"JE07", name:"舞浜駅", change:"舞浜リゾートライン", passengers:76156, distance:12.7 },
+  { id:5, code:"JE12", name:"新習志野駅", change:"", passengers:11655, distance:28.3 },
+  { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
+  { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
+];
+
+
+app.get("/keiyo2", (req, res) => {
+  res.render('keiyo2', { data: station2 });
+});
+
+
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
+
+app.get("/keiyo2/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_detail', { id: number, data: detail });
+});
+
+
+app.get("/keiyo2/delete/:number", (req, res) => {
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2');
+});
+
+
+app.post("/keiyo2", (req, res) => {
+  const id = station2.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push({ id: id, code: code, name: name, change: change, passengers: passengers, distance: distance });
+  res.redirect('/keiyo2');
+});
+
+
+app.get("/keiyo2/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_edit', { id: number, data: detail });
+});
+
+
+app.post("/keiyo2/update/:number", (req, res) => {
+  const number = req.params.number;
+  station2[number].code = req.body.code;
+  station2[number].name = req.body.name;
+  station2[number].change = req.body.change;
+  station2[number].passengers = req.body.passengers;
+  station2[number].distance = req.body.distance;
+  res.redirect('/keiyo2');
+});
+
 let vivant = [
   { id:1, code:"丸菱商事", name:"乃木憂助"},
   { id:2, code:"JKT資源開発株式会社", name:"黒須駿"},
@@ -39,12 +105,12 @@ let vivant = [
 ];
 
 app.get("/vivant", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
+  
   res.render('vivant', { data: vivant });
 });
 
 app.get("/vivant/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
+  
   const number = req.params.number;
   const detail = vivant[ number ];
   res.render('vivant_detail', { data: detail });
