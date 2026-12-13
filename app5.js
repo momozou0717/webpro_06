@@ -184,6 +184,13 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
+app.get("/nextyear", (req, res) => {
+  let name = req.query.name;
+  let year = Number(req.query.year);
+  let nextyear = year + 1;
+  res.send( name + 'さんは来年' + nextyear + '才です！')
+});
+
 app.get("/janken2", (req, res) => {
   let hand = req.query.hand;
   let win = Number( req.query.win );
