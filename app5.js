@@ -22,7 +22,7 @@ app.get("/keiyo", (req, res) => {
 });
 
 app.get("/keiyo_add", (req, res) => {
-  let id = req.query.id;
+  let id = station.length + 1;
   let code = req.query.code;
   let name = req.query.name;
   let newdata = { id: id, code: code, name: name };
