@@ -55,6 +55,9 @@ app.get("/keiyo2/create", (req, res) => {
 app.get("/keiyo2/:number", (req, res) => {
   const number = req.params.number;
   const detail = station2[ number ];
+  if (detail == undefined){
+    return res.send("見つかりません");
+  }
   res.render('keiyo2_detail', { id: number, data: detail });
 });
 

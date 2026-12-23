@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>vivant登場人物の新規登録</title>
+</head>
+<body>
+  <h2>登場人物の新規登録</h2>
+  <form action="/vivant" method="POST">
+    <label>名前：<input type="text" name="name" required></label><br>
+    <label>所属：<input type="text" name="group" required></label><br>
+    <label>俳優：<input type="text" name="actor"></label><br>
+    <label>初登場したシーズン：<input type="number" name="season" required></label><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/vivant">一覧に戻る</a>
+</body>
+</html>
