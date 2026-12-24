@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>STARRAIL 登場人物一覧</title>
+</head>
+<body>
+  <h2>STARRAIL 登場人物一覧</h2>
+  <table>
+    <tr><th>ID</th><th>名前</th><th>運命</th><th>レア度</th><th>所属陣営</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/starrail/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.path %></td>
+        <td><%= row.rarity %></td>
+        <td><%= row.faction %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/starrail/create">追加</a>
+</body>
+</html>

@@ -127,6 +127,65 @@ app.post("/nojima/update/:number", (req, res) => {
   res.redirect('/nojima');
 });
 // ===== HOUKAI STARRAIL =====
+let starrail = [
+  { id:1, name:"姫子", path:"知恵", rarity:5, faction:"星穹列車" },
+  { id:2, name:"ヴェルト", path:"虚無", rarity:5, faction:"星穹列車" },
+  { id:3, name:"丹恒", path:"巡狩", rarity:4, faction:"星穹列車" },
+  { id:4, name:"三月なのか", path:"存護", rarity:4, faction:"星穹列車" },
+  { id:5, name:"景元", path:"知恵", rarity:5, faction:"仙舟「羅浮」" },
+  { id:6, name:"符玄", path:"存護", rarity:5, faction:"仙舟「羅浮」" },
+  { id:7, name:"カフカ", path:"虚無", rarity:5, faction:"星核ハンター" },
+  { id:8, name:"銀狼", path:"虚無", rarity:5, faction:"星核ハンター" },
+  { id:9, name:"刃", path:"壊滅", rarity:5, faction:"星核ハンター" },
+  { id:10, name:"ブローニャ", path:"調和", rarity:5, faction:"ヤリーロ-VI" },
+];
 
+app.get("/starrail", (req, res) => {
+  
+  res.render('starrail', { data: starrail });
+});
+
+app.get("/starrail/create", (req, res) => {
+  res.redirect('/public/starrail_new.html');
+});
+
+app.get("/starrail/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = starrail[ number ];
+  if (detail == undefined){
+  return res.send("番号が見つかりません");
+  }
+  res.render('starrail_detail', { data: detail ,id: number});
+});
+
+app.post("/starrail", (req, res) => {
+  const id = starrail[starrail.length-1].id + 1;
+  const name = req.body.name;
+  const path = req.body.path;
+  const rarity = Number(req.body.rarity);
+  const faction = req.body.faction;
+  starrail.push({ id: id, name: name, path: path, rarity: rarity, faction: faction });
+  res.redirect('/starrail');
+});
+
+app.get("/starrail/delete/:number", (req, res) => {
+  starrail.splice( req.params.number, 1 );
+  res.redirect('/starrail');
+});
+
+app.get("/starrail/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = starrail[ number ];
+  res.render('starrail_edit', { id: number, data: detail });
+});
+
+app.post("/starrail/update/:number", (req, res) => {
+  const number = req.params.number;
+  starrail[number].name = req.body.name;
+  starrail[number].path = req.body.path;
+  starrail[number].rarity = Number(req.body.rarity);
+  starrail[number].faction = req.body.faction;
+  res.redirect('/starrail');
+});
 
 app.listen(3000, () => console.log("Example app listening on port 3000!"));

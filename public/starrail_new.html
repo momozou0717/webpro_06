@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>starrailキャラクターの新規登録</title>
+</head>
+<body>
+  <h2>キャラクターの新規登録</h2>
+  <form action="/starrail" method="POST">
+    <label>名前：<input type="text" name="name" required></label><br>
+    <label>運命：<input type="text" name="path" required></label><br>
+    <label>レア度：<input type="number" name="rarity"></label><br>
+    <label>所属陣営：<input type="text" name="faction" required></label><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/starrail">一覧に戻る</a>
+</body>
+</html>
