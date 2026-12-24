@@ -48,6 +48,26 @@ app.post("/vivant", (req, res) => {
   res.redirect('/vivant');
 });
 
+app.get("/vivant/delete/:number", (req, res) => {
+  vivant.splice( req.params.number, 1 );
+  res.redirect('/vivant');
+});
+
+app.get("/vivant/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = vivant[ number ];
+  res.render('vivant_edit', { id: number, data: detail });
+});
+
+app.post("/vivant/update/:number", (req, res) => {
+  const number = req.params.number;
+  vivant[number].name = req.body.name;
+  vivant[number].group = req.body.group;
+  vivant[number].actor = req.body.actor;
+  vivant[number].season = Number(req.body.season);
+  res.redirect('/vivant');
+});
+
 // ===== NOJIMA =====
 
 // ===== HOUKAI STARRAIL =====
