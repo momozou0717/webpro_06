@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>nojima商品の新規登録</title>
+</head>
+<body>
+  <h2>商品の新規登録</h2>
+  <form action="/nojima" method="POST">
+    <label>名前：<input type="text" name="name" required></label><br>
+    <label>カテゴリー：<input type="text" name="category" required></label><br>
+    <label>メーカー：<input type="text" name="maker"></label><br>
+    <label>価格：<input type="number" name="price" required></label><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/nojima">一覧に戻る</a>
+</body>
+</html>

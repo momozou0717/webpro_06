@@ -69,7 +69,64 @@ app.post("/vivant/update/:number", (req, res) => {
 });
 
 // ===== NOJIMA =====
+let nojima = [
+  { id:1, name:"iPhone 17", category:"スマートフォン", maker:"Apple", price:129800 },
+  { id:2, name:"Pixel 10", category:"スマートフォン", maker:"Google", price:128900 },
+  { id:3, name:"Galaxy S25", category:"スマートフォン", maker:"Samsung", price:124700 },
+  { id:4, name:"iPad Air", category:"タブレット", maker:"Apple", price:98800 },
+  { id:5, name:"AirPods Pro 3", category:"イヤホン", maker:"Apple", price:39800 },
+  { id:6, name:"WH-1000XM6", category:"ヘッドホン", maker:"ソニー", price:59400 },
+  { id:7, name:"Nintendo Switch 2", category:"ゲーム機", maker:"任天堂", price:49980 },
+];
 
+app.get("/nojima", (req, res) => {
+  
+  res.render('nojima', { data: nojima });
+});
+
+app.get("/nojima/create", (req, res) => {
+  res.redirect('/public/nojima_new.html');
+});
+
+app.get("/nojima/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = nojima[ number ];
+  if (detail == undefined){
+  return res.send("番号が見つかりません");
+  }
+  res.render('nojima_detail', { data: detail ,id: number});
+});
+
+app.post("/nojima", (req, res) => {
+  const id = nojima[nojima.length-1].id + 1;
+  const name = req.body.name;
+  const category = req.body.category;
+  const maker = req.body.maker;
+  const price = Number(req.body.price);
+  nojima.push({ id: id, name: name, category: category, maker: maker, price: price });
+  res.redirect('/nojima');
+});
+
+app.get("/nojima/delete/:number", (req, res) => {
+  nojima.splice( req.params.number, 1 );
+  res.redirect('/nojima');
+});
+
+app.get("/nojima/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = nojima[ number ];
+  res.render('nojima_edit', { id: number, data: detail });
+});
+
+app.post("/nojima/update/:number", (req, res) => {
+  const number = req.params.number;
+  nojima[number].name = req.body.name;
+  nojima[number].category = req.body.category;
+  nojima[number].maker = req.body.maker;
+  nojima[number].price = Number(req.body.price);
+  res.redirect('/nojima');
+});
 // ===== HOUKAI STARRAIL =====
+
 
 app.listen(3000, () => console.log("Example app listening on port 3000!"));
